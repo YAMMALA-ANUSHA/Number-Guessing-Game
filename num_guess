@@ -1,0 +1,63 @@
+import random
+
+
+secret_no = random.randint(1, 100)
+attempts=0
+print(secret_no)
+print("\n")
+print ("---WELCOME TO NUMBER GUESSING GAME---")
+
+print('''\nAre you ready to play?? 
+To play  -  type (Y or y)
+To quit  -  type (N or n)
+''')
+
+while True:
+    choice=input ('Enter your choice (Y/N): ')
+    if (choice=='Y' or choice=='y'):
+        print ('Lets play a number guessing game!\n')
+        print ('you will be winner if you guess in 8 attempts')
+
+        while True:    
+            guess_no = input("Enter a number from 1 to 100: ")
+            if guess_no.isnumeric ()==True:
+                attempts+=1
+                guess_no=int(guess_no)
+
+                if guess_no ==secret_no:
+                    print ("Correct guess!!!")
+                    print ('\nSecret number is :',secret_no)
+                    print ('Guess number is :',guess_no)
+                    print ('\n--CONGRATULATIONS--')
+                    print('You are the winner ')
+                    print (f'You have guessed the number in {attempts} attempts')
+                    break
+  
+                elif guess_no>101 or guess_no<1:
+                    print('Please enter a number between 1-100\n')
+
+                elif  attempts>=8:
+                    print(f'Secret number is {secret_no}')
+                    print(f"Your attempts are: {attempts}")
+                    print('________Opps..You lost the game_____')
+                    print ('Better luck next time')
+                    break
+
+                elif guess_no > secret_no:       
+                    print ('Too high! Try to guess a lower number\n')   
+                else:
+                     print ('Too low! Try to guess a higher number\n')
+            else:
+                print("please enter a valid number from 1-100 ")  
+        print ('---THANK YOU FOR PLAYING NUMBER GUESSING GAME---')
+        break   
+ 
+    elif (choice=='N' or choice=='n'):     
+        print ('OK..You are not interested to play and you are quit!!!')
+        break     
+    else:
+        print ('Please enter a valid option!!\n')
+
+
+
+
